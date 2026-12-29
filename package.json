@@ -1,0 +1,16 @@
+{
+  "name": "beyond-limits-skill-gap-roadmap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local skill-gap roadmap prototype for Beyond Limits 2027 CareerTech",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
