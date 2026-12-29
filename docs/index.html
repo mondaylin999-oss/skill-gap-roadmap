@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skill Gap Roadmap</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23e0a15a'/></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Beyond Limits 2027 · AI & CareerTech</p>
+        <h1>Skill Gap Roadmap</h1>
+        <p class="lede">Compare current skills with a target role and follow a local practice plan. Demo data only.</p>
+        <p class="notice">A separate Beunwrapd registration is still required. This prototype does not register or submit anything.</p>
+      </div>
+      <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
+    </header>
+
+    <main>
+      <section class="hero" id="hero"></section>
+
+      <section class="panel">
+        <h2>Target role</h2>
+        <div id="rolePicker" class="role-picker"></div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Skill gaps</h2>
+          <div id="gapList"></div>
+        </article>
+        <article class="panel">
+          <h2>Roadmap</h2>
+          <div id="roadmapList"></div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Update a current skill level</h2>
+        <form id="skillForm" class="skill-form">
+          <label>
+            Skill
+            <select id="skillSelect"></select>
+          </label>
+          <label>
+            Level (0–5)
+            <input id="skillLevel" type="number" min="0" max="5" step="1" required />
+          </label>
+          <button type="submit">Save level</button>
+        </form>
+        <p id="formStatus" class="status" role="status"></p>
+      </section>
+    </main>
+
+    <script src="./static-api.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+:root {
+  --bg: #1b140f;
+  --panel: #2a211b;
+  --ink: #f6efe6;
+  --muted: #cbbba8;
+  --line: #4a3b30;
+  --accent: #e0a15a;
+  --good: #8fca8a;
+  --gap: #ef8b6a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: linear-gradient(180deg, #2a1d14, var(--bg));
+  color: var(--ink);
+}
+.top, main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+.top { display: flex; justify-content: space-between; gap: 16px; padding: 28px 0 8px; }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; font-size: 12px; margin: 0 0 8px; font-family: "Segoe UI", sans-serif; }
+h1, h2 { margin: 0 0 8px; }
+.lede, .muted, .notice { color: var(--muted); }
+.notice { border-left: 3px solid var(--accent); padding-left: 10px; }
+.hero, .panel, .gap, .week, .role {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.hero { padding: 18px; margin: 16px 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.hero strong { display: block; font-size: 28px; margin-top: 4px; }
+.panel { padding: 18px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.role-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.role { padding: 12px; cursor: pointer; text-align: left; color: inherit; background: #231b16; }
+.role.active { outline: 2px solid var(--accent); }
+.gap, .week { padding: 12px; margin-top: 10px; }
+.bar { height: 8px; background: #3a2e26; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+.bar span { display: block; height: 100%; background: var(--accent); }
+.gap-tag { color: var(--gap); font-family: "Segoe UI", sans-serif; font-size: 13px; }
+.ready-tag { color: var(--good); font-family: "Segoe UI", sans-serif; font-size: 13px; }
+.skill-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-family: "Segoe UI", sans-serif; }
+input, select, button {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #1b140f;
+  color: var(--ink);
+  padding: 8px 10px;
+}
+button { background: var(--accent); color: #2a1a0c; border: 0; font-weight: 700; cursor: pointer; font-family: "Segoe UI", sans-serif; }
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.status { color: var(--good); min-height: 1.2em; }
+@media (max-width: 860px) {
+  .hero, .grid, .role-picker, .top { grid-template-columns: 1fr; display: grid; }
+}
