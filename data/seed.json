@@ -1,0 +1,82 @@
+{
+  "learner": {
+    "name": "Rohan Iyer",
+    "goal": "Internship-ready in one chosen CareerTech role",
+    "note": "Fictional demo learner. Skill levels are local sample data."
+  },
+  "targetRoleId": "frontend",
+  "skills": [
+    { "id": "html-css", "name": "HTML and CSS", "level": 3 },
+    { "id": "javascript", "name": "JavaScript", "level": 2 },
+    { "id": "react", "name": "React UI", "level": 1 },
+    { "id": "git", "name": "Git workflow", "level": 3 },
+    { "id": "sql", "name": "SQL queries", "level": 2 },
+    { "id": "spreadsheets", "name": "Spreadsheet analysis", "level": 3 },
+    { "id": "python", "name": "Python basics", "level": 2 },
+    { "id": "viz", "name": "Data visualisation", "level": 1 },
+    { "id": "networks", "name": "Network basics", "level": 2 },
+    { "id": "linux", "name": "Linux command line", "level": 2 },
+    { "id": "logs", "name": "Log review", "level": 1 },
+    { "id": "writing", "name": "Clear written updates", "level": 3 }
+  ],
+  "roles": [
+    {
+      "id": "frontend",
+      "name": "Junior Frontend Developer",
+      "summary": "Build accessible pages, wire simple UI state, and ship small features with Git.",
+      "required": {
+        "html-css": 4,
+        "javascript": 4,
+        "react": 3,
+        "git": 3,
+        "writing": 3
+      },
+      "practice": {
+        "html-css": "Rebuild a campus notice page with keyboard-friendly forms and a readable mobile layout.",
+        "javascript": "Write a local filter that searches a seeded course list without a framework.",
+        "react": "Turn the course filter into a small React view with empty and error states.",
+        "git": "Make three small commits on a practice branch and write a clear README.",
+        "writing": "Write a 8-line handoff note for the feature you just built."
+      }
+    },
+    {
+      "id": "analyst",
+      "name": "Data Analyst Intern",
+      "summary": "Clean a table, answer a question with SQL, and explain the result in plain language.",
+      "required": {
+        "sql": 4,
+        "spreadsheets": 4,
+        "python": 3,
+        "viz": 3,
+        "writing": 4
+      },
+      "practice": {
+        "sql": "Write queries that count overdue library loans by department from a local CSV loaded into SQLite.",
+        "spreadsheets": "Build a pivot of weekly attendance and flag missing rows.",
+        "python": "Load the same CSV in Python and check the SQL totals.",
+        "viz": "Draw one bar chart of the department counts and label the axes.",
+        "writing": "Write a half-page note that states the question, the number, and one caveat."
+      }
+    },
+    {
+      "id": "soc",
+      "name": "SOC Analyst Trainee",
+      "summary": "Read logs, describe a suspicious event, and write a calm incident note. Defensive practice only.",
+      "required": {
+        "networks": 4,
+        "linux": 3,
+        "logs": 4,
+        "python": 3,
+        "writing": 4
+      },
+      "practice": {
+        "networks": "Label a simple office diagram with client, DNS, and firewall roles.",
+        "linux": "Use grep and less on a local sample auth log. Do not scan any live host.",
+        "logs": "Find three failed logins in the seeded sample log and note the timestamps.",
+        "python": "Count failed logins per user from the same sample file.",
+        "writing": "Write an incident note: what happened, what you checked, and what you did not do."
+      }
+    }
+  ],
+  "completedMilestones": ["frontend-git"]
+}
