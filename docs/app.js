@@ -20,44 +20,73 @@ async function api(path, options) {
   return data;
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
 function renderHero() {
   const { learner, roadmap } = state;
+  const weeks = roadmap.milestones.length;
+  const done = roadmap.completedCount;
   hero.innerHTML = `
-    <div>
-      <div class="muted">${learner.name}</div>
-      <strong>${roadmap.role.name}</strong>
-      <p class="muted">${roadmap.role.summary}</p>
+    <div class="hero-main">
+      <p class="kicker">Current learner</p>
+      <p class="learner-name">${escapeHtml(learner.name)}</p>
+      <strong>${escapeHtml(roadmap.role.name)}</strong>
+      <p class="muted">${escapeHtml(roadmap.role.summary)}</p>
     </div>
-    <div>
-      <div class="muted">Role readiness</div>
-      <strong>${roadmap.readiness}%</strong>
+    <div class="hero-stat">
+      <p class="kicker">Role readiness</p>
+      <div class="ring" style="--value:${Number(roadmap.readiness) || 0}">
+        <strong>${escapeHtml(roadmap.readiness)}%</strong>
+      </div>
     </div>
-    <div>
-      <div class="muted">Open gaps</div>
+    <div class="hero-stat">
+      <p class="kicker">Open gaps</p>
       <strong>${roadmap.openGaps.length}</strong>
+      <p class="muted">${done} of ${weeks} weeks complete</p>
     </div>
   `;
 }
 
 function renderRoles() {
-  rolePicker.innerHTML = state.roles.map((role) => `
-    <button type="button" class="role ${role.id === state.targetRoleId ? "active" : ""}" data-role="${role.id}">
-      <strong>${role.name}</strong>
-      <div class="muted">${role.summary}</div>
-    </button>
-  `).join("");
+  rolePicker.innerHTML = state.roles.map((role) => {
+    const active = role.id === state.targetRoleId;
+    return `
+      <button type="button" class="role ${active ? "active" : ""}" data-role="${escapeHtml(role.id)}" aria-pressed="${active}">
+        <span class="role-flag">${active ? "Selected" : "Choose role"}</span>
+        <strong>${escapeHtml(role.name)}</strong>
+        <div class="muted">${escapeHtml(role.summary)}</div>
+      </button>
+    `;
+  }).join("");
 }
 
 function renderGaps() {
   gapList.innerHTML = state.roadmap.gaps.map((gap) => {
     const width = Math.round((Math.min(gap.current, gap.required) / gap.required) * 100);
+    const pips = [1, 2, 3, 4, 5].map((level) => {
+      const classes = [
+        level <= gap.current ? "on" : "",
+        level <= gap.required ? "need" : "",
+      ].filter(Boolean).join(" ");
+      return `<span class="${classes}"></span>`;
+    }).join("");
     return `
       <article class="gap">
-        <strong>${gap.name}</strong>
-        <div class="${gap.gap ? "gap-tag" : "ready-tag"}">
-          ${gap.gap ? `Gap of ${gap.gap} · now ${gap.current}, need ${gap.required}` : `Ready · level ${gap.current}`}
+        <div class="gap-head">
+          <strong>${escapeHtml(gap.name)}</strong>
+          <div class="${gap.gap ? "gap-tag" : "ready-tag"}">
+            ${gap.gap ? `Gap of ${gap.gap}` : "Ready"}
+          </div>
         </div>
-        <div class="bar"><span style="width:${width}%"></span></div>
+        <p class="gap-meta">${gap.gap ? `Now ${gap.current}, need ${gap.required}` : `Level ${gap.current}`}</p>
+        <div class="levels" aria-hidden="true">${pips}</div>
+        <div class="bar" aria-hidden="true"><span style="width:${width}%"></span></div>
       </article>
     `;
   }).join("");
@@ -69,18 +98,23 @@ function renderRoadmap() {
     return;
   }
   roadmapList.innerHTML = state.roadmap.milestones.map((week) => `
-    <article class="week">
-      <div class="muted">Week ${week.week}${week.done ? " · complete" : ""}</div>
-      <strong>${week.title}</strong>
-      <p>${week.detail}</p>
-      <button type="button" data-milestone="${week.id}">${week.done ? "Mark week open" : "Mark week complete"}</button>
+    <article class="week${week.done ? " is-done" : ""}">
+      <div class="week-head">
+        <span class="week-num">${week.week}</span>
+        <div class="week-copy">
+          <div class="muted">Week ${week.week}${week.done ? " · complete" : ""}</div>
+          <strong>${escapeHtml(week.title)}</strong>
+        </div>
+      </div>
+      <p>${escapeHtml(week.detail)}</p>
+      <button type="button" data-milestone="${escapeHtml(week.id)}">${week.done ? "Mark week open" : "Mark week complete"}</button>
     </article>
   `).join("");
 }
 
 function renderSkills() {
   const current = skillSelect.value;
-  skillSelect.innerHTML = state.skills.map((skill) => `<option value="${skill.id}">${skill.name} (now ${skill.level})</option>`).join("");
+  skillSelect.innerHTML = state.skills.map((skill) => `<option value="${escapeHtml(skill.id)}">${escapeHtml(skill.name)} (now ${skill.level})</option>`).join("");
   if (current) skillSelect.value = current;
   const selected = state.skills.find((skill) => skill.id === skillSelect.value) || state.skills[0];
   skillLevel.value = selected.level;
@@ -140,5 +174,5 @@ resetBtn.addEventListener("click", async () => {
 });
 
 refresh().catch((error) => {
-  hero.innerHTML = `<strong>Could not load demo data</strong><p>${error.message}</p>`;
+  hero.innerHTML = `<strong>Could not load demo data</strong><p>${escapeHtml(error.message)}</p>`;
 });
